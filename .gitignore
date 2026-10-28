@@ -1,0 +1,40 @@
+# Frontend
+**/node_modules/
+**/.next/
+**/out/
+
+# Backend
+**/target/
+
+# Git and IDE
+**/.git/
+.github/
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+
+# Extra project folder
+/Applebay_FullStack/
+
+# Microsoft Word temporary files
+~$*
+
+# Local configuration files
+**/application-local.properties

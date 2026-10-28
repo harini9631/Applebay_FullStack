@@ -1,0 +1,35 @@
+### 1. Get All Courses
+GET http://localhost:8080/api/courses
+
+
+### 2. Get Course By ID
+GET http://localhost:8080/api/courses/2
+
+
+### 3. Add New Course
+POST http://localhost:8080/api/courses
+Content-Type: application/json
+
+{
+  "courseCode": "IT003",
+  "courseName": "Diploma in Business Management",
+  "durationMonths": 12,
+  "courseFee": 85000.00
+}
+
+
+### 4. Update Course
+PUT http://localhost:8080/api/courses/2
+Content-Type: application/json
+
+{
+  "courseCode": "IT002",
+  "courseName": "Advanced Diploma in Software Engineering",
+  "durationMonths": 18,
+  "courseFee": 120000.00
+}
+
+
+### 5. Deactivate Course
+PATCH http://localhost:8080/api/courses/2/deactivate
+

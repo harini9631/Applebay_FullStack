@@ -1,0 +1,66 @@
+### 1. Get All Payments
+GET http://localhost:8080/api/payments
+
+
+### 2. Get Payment By ID
+GET http://localhost:8080/api/payments/1
+
+
+### 3. Get Payment History
+GET http://localhost:8080/api/payments/enrollment/1
+
+
+### 4. Get Fee Summary
+GET http://localhost:8080/api/payments/summary/1
+
+
+### 5. Add New Installment Payment
+POST http://localhost:8080/api/payments
+Content-Type: application/json
+
+{
+  "enrollment": {
+    "enrollmentId": 1
+  },
+  "amount": 5000.00
+}
+
+
+### 6. Test Overpayment
+POST http://localhost:8080/api/payments
+Content-Type: application/json
+
+{
+  "enrollment": {
+    "enrollmentId": 1
+  },
+  "amount": 100000.00
+}
+
+
+### 7. Test Invalid Payment Amount
+POST http://localhost:8080/api/payments
+Content-Type: application/json
+
+{
+  "enrollment": {
+    "enrollmentId": 1
+  },
+  "amount": -1000.00
+}
+
+
+### 8. Test Zero Payment
+POST http://localhost:8080/api/payments
+Content-Type: application/json
+
+{
+  "enrollment": {
+    "enrollmentId": 1
+  },
+  "amount": 0
+}
+
+
+### 9. Get Updated Fee Summary
+GET http://localhost:8080/api/payments/summary/1

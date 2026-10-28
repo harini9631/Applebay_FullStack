@@ -1,0 +1,86 @@
+### 1. Get All Enrollments
+GET http://localhost:8080/api/enrollments
+
+
+### 2. Get Enrollment By ID
+GET http://localhost:8080/api/enrollments/1
+
+
+### 3. Get Enrollments By Student
+GET http://localhost:8080/api/enrollments/student/1
+
+
+### 4. Get Enrollments By Batch
+GET http://localhost:8080/api/enrollments/batch/1
+
+
+### 5. Get Enrollments By Course
+GET http://localhost:8080/api/enrollments/course/1
+
+
+### 6. Add New Enrollment
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "student": {
+    "studentId": 351
+  },
+  "course": {
+    "courseId": 1
+  },
+  "batch": {
+    "batchId": 2
+  }
+}
+
+
+### 7. Test Duplicate Enrollment
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "student": {
+    "studentId": 1
+  },
+  "course": {
+    "courseId": 1
+  },
+  "batch": {
+    "batchId": 1
+  }
+}
+
+
+### 8. Test Inactive Course Enrollment
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "student": {
+    "studentId": 351
+  },
+  "course": {
+    "courseId": 2
+  },
+  "batch": {
+    "batchId": 2
+  }
+}
+
+
+### 9. Test Batch-Course Mismatch
+POST http://localhost:8080/api/enrollments
+Content-Type: application/json
+
+{
+  "student": {
+    "studentId": 351
+  },
+  "course": {
+    "courseId": 1
+  },
+  "batch": {
+    "batchId": 999
+  }
+}

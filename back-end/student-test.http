@@ -1,0 +1,12 @@
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "firstName": "Nimal",
+  "lastName": "Fernando",
+  "nicNo": "200245678913",
+  "email": "nimal.fernando@example.com",
+  "tpNumber": "0714567890",
+  "address": "No. 10, Colombo Road, Kandy",
+  "dateOfBirth": "2001-06-15"
+}

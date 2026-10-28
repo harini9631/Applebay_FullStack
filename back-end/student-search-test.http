@@ -1,0 +1,26 @@
+### 1. Get First 10 Students
+GET http://localhost:8080/api/students/search?page=0&size=10
+
+
+### 2. Get Next 10 Students
+GET http://localhost:8080/api/students/search?page=1&size=10
+
+
+### 3. Search Student By Name
+GET http://localhost:8080/api/students/search?keyword=Nimal&page=0&size=10
+
+
+### 4. Search Student By Student Number
+GET http://localhost:8080/api/students/search?keyword=AB2026-0351&page=0&size=10
+
+
+### 5. Search Student By Email
+GET http://localhost:8080/api/students/search?keyword=nimal.fernando&page=0&size=10
+
+
+### 6. Search Student By NIC
+GET http://localhost:8080/api/students/search?keyword=200145678912&page=0&size=10
+
+
+### 7. Test Invalid Page Size
+GET http://localhost:8080/api/students/search?page=0&size=0

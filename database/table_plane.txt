@@ -1,0 +1,72 @@
+Database Name -: applebay_b122_dbhd
+
+Table Name -: Students
+
+student_id - BIGINT - PRIMARY KEY
+student_number - VARCHAR(20) - UNIQUE - NOT NULL
+first_name - VARCHAR(50) - NOT NULL
+last_name - VARCHAR(50) - NOT NULL
+nic_no - VARCHAR(20) - UNIQUE - NOT NULL
+email - VARCHAR(100) - UNIQUE - NOT NULL
+tp_number - VARCHAR(15) - NOT NULL
+address - TEXT - NOT NULL
+date_of_birth - DATE - NOT NULL
+
+Table Name -: Courses
+
+course_id - BIGINT - PRIMARY KEY
+course_code - VARCHAR(20) - UNIQUE - NOT NULL
+course_name - VARCHAR(100) - NOT NULL
+is_active - BOOLEAN - NOT NULL - DEFAULT TRUE
+duration_months - INTEGER - NOT NULL
+course_fee - NUMERIC(10,2) - NOT NULL
+
+Constraints:
+CHECK (duration_months > 0)
+CHECK (course_fee >= 0)
+
+Table Name -: Batches
+
+batch_id - BIGINT - PRIMARY KEY
+batch_code - VARCHAR(30) - UNIQUE - NOT NULL
+course_id - BIGINT - FOREIGN KEY - NOT NULL
+start_date - DATE - NOT NULL
+end_date - DATE - NOT NULL
+
+Constraints:
+CHECK (end_date >= start_date)
+
+Table Name -: Enrollments
+
+enrollment_id - BIGINT - PRIMARY KEY
+student_id - BIGINT - FOREIGN KEY - NOT NULL
+course_id - BIGINT - FOREIGN KEY - NOT NULL
+batch_id - BIGINT - FOREIGN KEY - NOT NULL
+enrollment_date - DATE - NOT NULL - DEFAULT CURRENT_DATE
+
+Constraints:
+UNIQUE (student_id, course_id)
+UNIQUE (batch_id, course_id)
+
+Batch-Course Validation:
+FOREIGN KEY (batch_id, course_id)
+REFERENCES batches(batch_id, course_id)
+
+Table Name -: Attendance
+
+attendance_id - BIGINT - PRIMARY KEY
+enrollment_id - BIGINT - FOREIGN KEY - NOT NULL
+attendance_date - DATE - NOT NULL
+status - VARCHAR(10) - NOT NULL
+
+Constraints:
+CHECK (status IN ('present', 'late', 'absent'))
+UNIQUE (enrollment_id, attendance_date)
+
+Table Name -: Payments
+
+payment_id - Primary Key
+enrollment_id - Foreign Key (enrollments)
+receipt_number - Unique, Not Null
+amount - Numeric, Not Null, Greater than 0
+payment_date - Date, Default Current Date
